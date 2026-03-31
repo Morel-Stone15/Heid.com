@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="default">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalMarket - Catalogue</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="theme-switcher">
+        <span class="theme-switcher-title">Thème</span>
+        <div class="theme-switcher-divider"></div>
+        <div id="theme-switcher-container" style="display:flex; gap:0.5rem"></div>
+    </div>
+
+    <div class="app-wrapper">
+        <main class="main-content">
+            <div class="container animate-fade-in" style="padding: 2rem 1rem;">
+                <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                  <a href="index.html" style="display: inline-flex; align-items: center; gap: 0.5rem;" class="text-muted">
+                    <i data-lucide="arrow-left" style="width:20px; height:20px;"></i> Retour
+                  </a>
+                  <a href="checkout.html" class="btn btn-outline" style="padding: 0.5rem 1rem;">
+                    <i data-lucide="shopping-cart" style="width:20px; height:20px;"></i> Panier (1)
+                  </a>
+                </header>
+          
+                <h1 class="heading-xl">Catalogue</h1>
+                <p class="text-muted" style="margin-bottom: 2rem;">Découvrez les meilleurs produits de nos vendeurs locaux.</p>
+                
+                <!-- Filters Toolbar -->
+                <div class="glass-panel" style="padding: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+                  <div style="flex: 1; min-width: 250px; position: relative;">
+                    <i data-lucide="search" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--color-text-muted); width:20px; height:20px;"></i>
+                    <input 
+                      type="text" 
+                      id="search-input"
+                      placeholder="Rechercher un produit..." 
+                      style="width: 100%; padding: 0.75rem 1rem 0.75rem 3rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); font-size: 1rem; outline: none;"
+                    />
+                  </div>
+                  <div id="category-buttons" style="display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem;">
+                    <!-- Inserted via JS -->
+                  </div>
+                </div>
+          
+                <!-- Products Grid -->
+                <div id="products-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem;">
+                  <!-- Inserted via JS -->
+                </div>
+              </div>
+        </main>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const MOCK_PRODUCTS = [
+                { id: 1, name: "T-shirt Premium", category: "Vêtements", price: 15000, img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&q=80&w=400", video: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" },
+                { id: 2, name: "Sneakers Urban", category: "Chaussures", price: 35000, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=400" },
+                { id: 3, name: "Montre Connectée", category: "Électronique", price: 45000, img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&q=80&w=400", video: "https://www.w3schools.com/html/mov_bbb.mp4" },
+                { id: 4, name: "Sac à Main Cuir", category: "Accessoires", price: 25000, img: "https://images.unsplash.com/photo-1584916201218-f4242ceb4809?auto=format&fit=crop&q=80&w=400" },
+                { id: 5, name: "Casque Audio sans fil", category: "Électronique", price: 30000, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=400" },
+                { id: 6, name: "Lunettes de Soleil", category: "Accessoires", price: 10000, img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&q=80&w=400" },
+                { id: 7, name: "Ensemble Wax Local", category: "Vêtements", price: 20000, img: "https://images.unsplash.com/photo-1613143527581-c75b9f7a77e8?auto=format&fit=crop&q=80&w=400" },
+                { id: 8, name: "Huile de Palme (1L)", category: "Alimentation", price: 3500, img: "https://images.unsplash.com/photo-1605634563829-9e2cbea4700d?auto=format&fit=crop&q=80&w=400", video: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" }
+            ];
+
+            let searchTerm = '';
+            let activeCategory = 'Tous';
+            const categories = ['Tous', ...new Set(MOCK_PRODUCTS.map(p => p.category))];
+
+            const renderCategories = () => {
+                const container = document.getElementById('category-buttons');
+                container.innerHTML = '';
+                categories.forEach(cat => {
+                    const btn = document.createElement('button');
+                    btn.className = activeCategory === cat ? 'btn btn-secondary' : 'btn btn-outline';
+                    btn.style.padding = '0.5rem 1rem';
+                    btn.style.whiteSpace = 'nowrap';
+                    btn.textContent = cat;
+                    btn.onclick = () => {
+                        activeCategory = cat;
+                        renderCategories();
+                        renderProducts();
+                    };
+                    container.appendChild(btn);
+                });
+            };
+
+            const renderProducts = () => {
+                const grid = document.getElementById('products-grid');
+                grid.innerHTML = '';
+                
+                const filtered = MOCK_PRODUCTS.filter(p => {
+                    return p.name.toLowerCase().includes(searchTerm.toLowerCase()) && 
+                           (activeCategory === 'Tous' || p.category === activeCategory);
+                });
+
+                if(filtered.length === 0) {
+                    grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 3rem;" class="text-muted"><p>Aucun produit ne correspond à votre recherche.</p></div>';
+                    return;
+                }
+
+                filtered.forEach(product => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.style.display = 'flex';
+                    card.style.flexDirection = 'column';
+                    card.style.overflow = 'hidden';
+
+                    let mediaHtml = '';
+                    if(product.video) {
+                        mediaHtml = `<video src="${product.video}" poster="${product.img}" autoplay loop muted playsinline style="height: 220px; width: 100%; object-fit: cover;"></video>`;
+                    } else {
+                        mediaHtml = `<div style="height: 220px; background-image: url(${product.img}); background-size: cover; background-position: center;"></div>`;
+                    }
+
+                    card.innerHTML = `
+                        ${mediaHtml}
+                        <div style="padding: 1.5rem; display: flex; flex-direction: column; flex: 1;">
+                        <span class="text-muted" style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">${product.category}</span>
+                        <h3 class="heading-md" style="font-size: 1.25rem; margin-top: 0.25rem;">${product.name}</h3>
+                        <p class="text-gradient" style="font-weight: 800; font-size: 1.5rem; margin: 0.5rem 0 1.5rem;">
+                            ${product.price.toLocaleString('fr-FR')} FCFA
+                        </p>
+                        <div style="margin-top: auto;">
+                            <a href="checkout.html" class="btn btn-primary" style="width: 100%;">Ajouter au panier</a>
+                        </div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            };
+
+            document.getElementById('search-input').addEventListener('input', (e) => {
+                searchTerm = e.target.value;
+                renderProducts();
+            });
+
+            renderCategories();
+            renderProducts();
+        });
+    </script>
+</body>
+</html>

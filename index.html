@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="default">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>- Accueil</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+  <div id="splash-screen" class="splash-screen">
+    <h1 class="heading-xl text-gradient splash-text"></h1>
+  </div>
+
+  <div class="theme-switcher">
+    <span class="theme-switcher-title">Thème</span>
+    <div class="theme-switcher-divider"></div>
+    <div id="theme-switcher-container" style="display:flex; gap:0.5rem"></div>
+  </div>
+
+  <div class="app-wrapper animate-fade-in" style="animation-delay: 2.5s; animation-fill-mode: both;">
+    <main class="main-content">
+      <div class="animate-fade-in">
+        <!-- Navbar Mock -->
+        <header class="glass-panel"
+          style="padding: 1rem 2rem; margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; border-top-left-radius: 0; border-top-right-radius: 0;">
+          <h2 class="heading-md" style="margin: 0;">
+            <img src="logo.jpg" alt="HEIB" style="height: 48px; width: auto; object-fit: contain;">
+          </h2>
+          <nav style="display: flex; gap: 1rem;">
+            <a href="catalog.html" class="text-muted">Catalogue</a>
+            <a href="checkout.html" class="text-muted">Panier</a>
+          </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="container" style="padding-bottom: 3rem;">
+          <div class="glass-panel" style="padding: 4rem 2rem; text-align: center;">
+            <h1 class="heading-xl">
+              Votre bonheur <br /> Sans Carte Bancaire.
+            </h1>
+            <p class="text-muted"
+              style="font-size: 1.2rem; margin-top: 1.5rem; margin-bottom: 2.5rem; max-width: 600px; margin-inline: auto;">
+              Achetez et vendez facilement au Gabon. Depuis votre compte <strong
+                style="color: var(--color-primary-airtel);">Airtel Money</strong> et <strong
+                style="color: var(--color-primary-moov);">Moov Money</strong>.
+            </p>
+
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+              <a href="catalog.html" class="btn btn-primary">
+                <i data-lucide="shopping-bag" style="width: 20px; height: 20px;"></i> Acheter maintenant
+              </a>
+              <a href="seller.html" class="btn btn-outline">
+                Devenir vendeur
+              </a>
+            </div>
+          </div>
+        </section>
+
+
+        <section class="container" style="padding-bottom: 4rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <div class="card" style="padding: 2rem; text-align: center;">
+              <div
+                style="width: 64px; height: 64px; border-radius: var(--radius-full); background-color: var(--color-primary-airtel); color: white; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: var(--shadow-glow-airtel);">
+                <i data-lucide="credit-card" style="width: 32px; height: 32px;"></i>
+              </div>
+              <h3 class="heading-md">Paiement Mobile</h3>
+              <p class="text-muted">Paiements 100% sécurisés via Push USSD depuis votre téléphone Airtel ou Moov.</p>
+            </div>
+
+            <div class="card" style="padding: 2rem; text-align: center;">
+              <div
+                style="width: 64px; height: 64px; border-radius: var(--radius-full); background-color: var(--color-primary-moov); color: white; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: var(--shadow-glow-moov);">
+                <i data-lucide="shopping-bag" style="width: 32px; height: 32px;"></i>
+              </div>
+              <h3 class="heading-md">Commerces Locaux</h3>
+              <p class="text-muted">Accédez rapidement à des milliers de produits des vendeurs de Libreville et Akanda.
+              </p>
+            </div>
+
+            <div class="card" style="padding: 2rem; text-align: center;">
+              <div
+                style="width: 64px; height: 64px; border-radius: var(--radius-full); background-color: var(--color-text); color: white; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                <i data-lucide="shield-check" style="width: 32px; height: 32px;"></i>
+              </div>
+              <h3 class="heading-md">Tiers de Confiance</h3>
+              <p class="text-muted">L'argent est bloqué par la plateforme. Paiement transféré au vendeur uniquement
+                après livraison.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

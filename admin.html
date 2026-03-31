@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="default">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalMarket - Administration</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="theme-switcher">
+        <span class="theme-switcher-title">Thème</span>
+        <div class="theme-switcher-divider"></div>
+        <div id="theme-switcher-container" style="display:flex; gap:0.5rem"></div>
+    </div>
+
+    <div class="app-wrapper">
+        <main class="main-content">
+            <div class="container animate-fade-in" style="padding: 2rem 1rem;">
+               <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                 <div>
+                   <h1 class="heading-xl">Administration</h1>
+                   <p class="text-muted">Vue d'ensemble de la plateforme et modération.</p>
+                 </div>
+                 <a href="index.html" class="btn btn-outline" style="padding: 0.5rem 1rem;">
+                   <i data-lucide="arrow-left" style="width:16px; height:16px;"></i> Retour au Site
+                 </a>
+               </header>
+         
+               <!-- Stats Cards -->
+               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+                 <div class="card" style="padding: 1.5rem; display: flex; align-items: center; gap: 1rem;">
+                   <div style="width: 48px; height: 48px; border-radius: 12px; background-color: rgba(15,23,42,0.1); display: flex; align-items: center; justify-content: center;">
+                     <i data-lucide="trending-up" style="width:24px; height:24px;"></i>
+                   </div>
+                   <div>
+                     <p class="text-muted" style="font-size: 1rem;">Commissions (5%)</p>
+                     <h3 class="heading-md">45,000 FCFA</h3>
+                   </div>
+                 </div>
+                 
+                 <div class="card" style="padding: 1.5rem; display: flex; align-items: center; gap: 1rem;">
+                   <div style="width: 48px; height: 48px; border-radius: 12px; background-color: rgba(15,23,42,0.1); display: flex; align-items: center; justify-content: center;">
+                     <i data-lucide="users" style="width:24px; height:24px;"></i>
+                   </div>
+                   <div>
+                     <p class="text-muted" style="font-size: 1rem;">Vendeurs Actifs</p>
+                     <h3 class="heading-md">24</h3>
+                   </div>
+                 </div>
+         
+                 <div class="card" style="padding: 1.5rem; display: flex; align-items: center; gap: 1rem; border-left: 4px solid #ef4444;">
+                   <div style="width: 48px; height: 48px; border-radius: 12px; background-color: #fee2e2; color: #ef4444; display: flex; align-items: center; justify-content: center;">
+                     <i data-lucide="shield-alert" style="width:24px; height:24px;"></i>
+                   </div>
+                   <div>
+                     <p class="text-muted" style="font-size: 1rem;">Litiges en cours</p>
+                     <h3 class="heading-md">2</h3>
+                   </div>
+                 </div>
+               </div>
+         
+               <!-- Table Mockup -->
+               <div class="glass-panel" style="padding: 2rem; overflow-x: auto;">
+                 <h2 class="heading-md" style="margin-bottom: 1.5rem;">Demandes Vendeurs en Attente</h2>
+                 <table style="width: 100%; text-align: left; border-collapse: collapse; min-width: 600px;">
+                   <thead>
+                     <tr style="border-bottom: 2px solid var(--color-border);">
+                       <th style="padding: 1rem 0;">Boutique</th>
+                       <th style="padding: 1rem 0;">Contact</th>
+                       <th style="padding: 1rem 0;">Type</th>
+                       <th style="padding: 1rem 0; text-align: right;">Actions</th>
+                     </tr>
+                   </thead>
+                   <tbody id="admin-table-body">
+                     <tr id="row-1" style="border-bottom: 1px solid var(--color-border);">
+                       <td style="padding: 1rem 0; font-weight: 500;">Épicerie Owendo</td>
+                       <td style="padding: 1rem 0; color: var(--color-text-muted);">077 xx xx xx</td>
+                       <td style="padding: 1rem 0;"><span style="background-color: #e0e7ff; color: #3730a3; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 500;">Alimentation</span></td>
+                       <td style="padding: 1rem 0; text-align: right;">
+                         <button class="btn btn-outline" onclick="document.getElementById('row-1').style.display='none'" style="padding: 0.5rem 1rem; margin-right: 0.5rem; font-size: 0.9rem;">Refuser</button>
+                         <button class="btn btn-primary" onclick="document.getElementById('row-1').style.display='none'" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Valider</button>
+                       </td>
+                     </tr>
+                   </tbody>
+                 </table>
+               </div>
+             </div>
+        </main>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

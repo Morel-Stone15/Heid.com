@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="default">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalMarket - Panier et Paiement</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="theme-switcher">
+        <span class="theme-switcher-title">Thème</span>
+        <div class="theme-switcher-divider"></div>
+        <div id="theme-switcher-container" style="display:flex; gap:0.5rem"></div>
+    </div>
+
+    <div class="app-wrapper">
+        <main class="main-content">
+            <div class="container animate-fade-in" style="padding: 2rem 1rem;">
+                <div id="checkout-view">
+                    <a href="catalog.html" style="display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem;" class="text-muted">
+                      <i data-lucide="arrow-left" style="width: 20px; height: 20px;"></i> Continuer les achats
+                    </a>
+                    
+                    <h1 class="heading-xl">Finaliser la commande</h1>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                      <!-- Cart Summary -->
+                      <div class="glass-panel" style="padding: 2rem; height: fit-content;">
+                        <h2 class="heading-md" style="margin-bottom: 1.5rem;">Résumé</h2>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border);">
+                          <span>1x T-shirt Premium</span>
+                          <strong style="white-space: nowrap;">15,000 FCFA</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border);">
+                          <span class="text-muted">Frais de livraison (Akanda)</span>
+                          <strong>2,000 FCFA</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 1.25rem;">
+                          <strong>Total à payer</strong>
+                          <strong class="text-gradient">17,000 FCFA</strong>
+                        </div>
+                      </div>
+              
+                      <!-- Payment Form -->
+                      <div class="card" style="padding: 2rem;">
+                        <h2 class="heading-md" style="margin-bottom: 1.5rem;">Paiement Mobile</h2>
+                        <form id="payment-form">
+                          <div style="margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Choisissez l'opérateur</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                              <button type="button" id="btn-airtel" class="btn" style="border: 2px solid var(--color-border); background-color: transparent; color: var(--color-text);">
+                                <div style="width: 16px; height: 16px; border-radius: 50%; background-color: var(--color-primary-airtel); margin-right: 0.5rem;"></div>
+                                Airtel Money
+                              </button>
+                              <button type="button" id="btn-moov" class="btn" style="border: 2px solid var(--color-border); background-color: transparent; color: var(--color-text);">
+                                <div style="width: 16px; height: 16px; border-radius: 50%; background-color: var(--color-primary-moov); margin-right: 0.5rem;"></div>
+                                Moov Cash
+                              </button>
+                            </div>
+                          </div>
+              
+                          <div id="phone-container" class="animate-fade-in" style="display: none; margin-bottom: 1.5rem;">
+                            <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Numéro de téléphone</label>
+                            <input type="tel" id="phone-input" style="width: 100%; padding: 0.75rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); font-size: 1rem; outline: none;" required>
+                            <p class="text-muted" style="font-size: 0.85rem; margin-top: 0.5rem;">
+                              Un pop-up s'affichera sur votre téléphone pour valider la transaction par code secret.
+                            </p>
+                          </div>
+              
+                          <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%;" disabled>
+                            Payer 17,000 FCFA
+                          </button>
+                        </form>
+                      </div>
+                    </div>
+                </div>
+
+                <div id="success-view" style="display: none; padding: 4rem 1rem; text-align: center;">
+                    <div style="display: inline-flex; align-items: center; justify-content: center; width: 80px; height: 80px; border-radius: 50%; background-color: #10b981; color: white; margin-bottom: 2rem;">
+                        <i data-lucide="check-circle" style="width: 40px; height: 40px;"></i>
+                    </div>
+                    <h1 class="heading-xl">Paiement Réussi !</h1>
+                    <p class="text-muted" style="font-size: 1.2rem; margin: 1rem 0;">Votre paiement de 17,000 FCFA a été traité via <span id="payment-provider-text"></span>.</p>
+                    <p class="text-muted" style="margin-bottom: 2rem;">Le vendeur a été notifié et prépare votre commande.</p>
+                    <a href="index.html" class="btn btn-primary">Retour à l'accueil</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Simulating API Overlay -->
+    <div id="api-modal" style="display: none; position: fixed; inset: 0; background-color: rgba(0,0,0,0.7); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(4px);">
+        <div class="card animate-fade-in" style="padding: 3rem 2rem; text-align: center; max-width: 400px; width: 90%; background: var(--color-surface); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
+            <div id="api-spinner" style="width: 50px; height: 50px; border: 4px solid var(--color-border); border-top-color: var(--color-primary-airtel); border-radius: 50%; animation: apiSpin 1s linear infinite; margin: 0 auto 1.5rem;"></div>
+            <h3 id="api-status-title" class="heading-md">Connexion à l'API...</h3>
+            <p id="api-status-desc" class="text-muted" style="margin-top: 0.5rem; font-size: 0.95rem;">Initialisation de la transaction.</p>
+        </div>
+        <style>
+            @keyframes apiSpin { 100% { transform: rotate(360deg); } }
+        </style>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let paymentMethod = '';
+            
+            const btnAirtel = document.getElementById('btn-airtel');
+            const btnMoov = document.getElementById('btn-moov');
+            const phoneContainer = document.getElementById('phone-container');
+            const phoneInput = document.getElementById('phone-input');
+            const submitBtn = document.getElementById('submit-btn');
+            const paymentForm = document.getElementById('payment-form');
+            
+            // Modal Elements
+            const apiModal = document.getElementById('api-modal');
+            const apiSpinner = document.getElementById('api-spinner');
+            const apiStatusTitle = document.getElementById('api-status-title');
+            const apiStatusDesc = document.getElementById('api-status-desc');
+
+            const validatePhone = (phone, method) => {
+                const p = phone.replace(/\s+/g, '');
+                if (method === 'airtel') return p.startsWith('077') || p.startsWith('074');
+                if (method === 'moov') return p.startsWith('066') || p.startsWith('062');
+                return false;
+            };
+            
+            const updateUI = () => {
+                btnAirtel.style.border = paymentMethod === 'airtel' ? '2px solid var(--color-primary-airtel)' : '2px solid var(--color-border)';
+                btnAirtel.style.backgroundColor = paymentMethod === 'airtel' ? 'rgba(230,0,0,0.05)' : 'transparent';
+                
+                btnMoov.style.border = paymentMethod === 'moov' ? '2px solid var(--color-primary-moov)' : '2px solid var(--color-border)';
+                btnMoov.style.backgroundColor = paymentMethod === 'moov' ? 'rgba(0,85,164,0.05)' : 'transparent';
+                
+                if (paymentMethod) {
+                    phoneContainer.style.display = 'block';
+                    phoneInput.placeholder = paymentMethod === 'airtel' ? 'ex: 077 00 00 00' : 'ex: 066 00 00 00';
+                    apiSpinner.style.borderTopColor = paymentMethod === 'airtel' ? 'var(--color-primary-airtel)' : 'var(--color-primary-moov)';
+                    
+                    submitBtn.disabled = !phoneInput.value || phoneInput.value.length < 8;
+                    submitBtn.className = paymentMethod === 'moov' ? 'btn btn-secondary' : 'btn btn-primary';
+                } else {
+                    phoneContainer.style.display = 'none';
+                    submitBtn.disabled = true;
+                }
+            };
+
+            btnAirtel.onclick = () => { paymentMethod = 'airtel'; updateUI(); };
+            btnMoov.onclick = () => { paymentMethod = 'moov'; updateUI(); };
+            phoneInput.oninput = () => updateUI();
+            
+            // Sleep function to simulate API network delays
+            const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+            const triggerAPI = async (method, phone) => {
+                apiModal.style.display = 'flex';
+                const operatorName = method === 'airtel' ? 'Airtel Gabon' : 'Moov Africa';
+
+                // Step 1: Handshake
+                apiStatusTitle.textContent = "Authentification API...";
+                apiStatusDesc.textContent = `Ouverture d'un canal sécurisé avec ${operatorName}`;
+                await sleep(1500);
+
+                // Check basic validation failure simulation
+                if (!validatePhone(phone, method)) {
+                    apiSpinner.style.display = 'none';
+                    apiStatusTitle.textContent = "Numéro Invalide";
+                    apiStatusTitle.style.color = "#ef4444";
+                    apiStatusDesc.textContent = `Le numéro saisi ne semble pas être un numéro valide pour ${operatorName}.`;
+                    await sleep(3000);
+                    apiModal.style.display = 'none';
+                    return false;
+                }
+
+                // Step 2: Push USSD
+                apiStatusTitle.textContent = "Demande envoyée !";
+                apiStatusDesc.innerHTML = `Vérifiez votre téléphone <strong>${phone}</strong>.<br/><br/>Entrez votre code secret PIN pour valider le paiement de 17 000 FCFA.`;
+                await sleep(5000);
+
+                // Step 3: Verification waiting
+                apiStatusTitle.textContent = "En attente du PIN...";
+                apiStatusDesc.textContent = "Nous attendons la réponse de l'opérateur (Délai d'attente max: 60s).";
+                await sleep(3000);
+
+                // Step 4: Success
+                apiSpinner.style.display = 'none';
+                apiStatusTitle.textContent = "Paiement Approuvé !";
+                apiStatusTitle.style.color = "#10b981";
+                apiStatusDesc.textContent = `La transaction TX-${Math.floor(Math.random() * 900000) + 100000} a été confirmée par ${operatorName}.`;
+                await sleep(2000);
+                
+                return true;
+            };
+
+            paymentForm.onsubmit = async (e) => {
+                e.preventDefault();
+                if(!paymentMethod || !phoneInput.value) return;
+                
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Traitement en cours...';
+                
+                const isSuccess = await triggerAPI(paymentMethod, phoneInput.value);
+                
+                if (isSuccess) {
+                    apiModal.style.display = 'none';
+                    document.getElementById('checkout-view').style.display = 'none';
+                    document.getElementById('success-view').style.display = 'block';
+                    document.getElementById('payment-provider-text').textContent = paymentMethod === 'airtel' ? 'Airtel Money' : 'Moov Money';
+                } else {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Payer 17,000 FCFA';
+                    apiSpinner.style.display = 'block'; // Reset spinner
+                    apiStatusTitle.style.color = "inherit"; // Reset color
+                }
+            };
+        });
+    </script>
+</body>
+</html>
